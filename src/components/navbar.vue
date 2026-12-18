@@ -23,6 +23,13 @@
           >
             {{ item.name }}
           </a>
+          <EmailMenu
+            class="ml-3"
+            align="right"
+            subject="Hiring enquiry"
+            :icon="false"
+            button-class="inline-flex items-center gap-1.5 rounded-lg bg-primary-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-primary-500/20 transition hover:bg-primary-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
+          >Hire me</EmailMenu>
           <!-- Resume temporarily disabled
           <a
             href="/docs/GEOFFREY%20ERASTUS%20WAMBAYA%20Resume.docx.pdf"
@@ -122,7 +129,10 @@
             </a>
           </nav>
 
-          <!-- Download Resume temporarily disabled -->
+          <div class="border-t border-gray-800 p-4">
+            <EmailMenu up block subject="Hiring enquiry">Email me</EmailMenu>
+            <p class="mt-2 text-center text-xs text-gray-500">hello@jefferastus.co.ke</p>
+          </div>
         </aside>
       </Transition>
     </Teleport>
@@ -131,14 +141,15 @@
 
 <script setup>
 import { ref, watch, onMounted, onUnmounted } from 'vue'
+import EmailMenu from './EmailMenu.vue'
 
 const isOpen = ref(false)
 const activeSection = ref('home')
 
 const menuItems = ref([
   { name: 'Home', ref: 'home' },
-  { name: 'Experience', ref: 'experience' },
   { name: 'About', ref: 'about' },
+  { name: 'Experience', ref: 'experience' },
   { name: 'Latest Work', ref: 'latestWork' },
   { name: 'Skills', ref: 'skills' },
   { name: 'Contact', ref: 'contact' }

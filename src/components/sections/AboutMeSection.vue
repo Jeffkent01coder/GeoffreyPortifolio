@@ -1,84 +1,118 @@
 <template>
-  <section class="bg-gray-950 w-full py-16 sm:py-20" aria-labelledby="about-heading">
-    <div class="text-white px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12">
-        <div class="col-span-1 lg:col-span-2">
-          <div class="relative">
-            <div class="absolute -inset-3 rounded-3xl bg-gradient-to-br from-primary-500/20 to-transparent blur-2xl" aria-hidden="true" />
-            <img
-              src="/images/about-geoffrey.jpg"
-              alt="Geoffrey Erastus at a Google for Developers Kenya event"
-              class="relative w-full rounded-2xl border border-gray-800 shadow-2xl mb-6 lg:sticky lg:top-24 object-cover object-top aspect-[3/4]"
-            />
-          </div>
-        </div>
-        <div class="col-span-1 lg:col-span-3 text-left">
-          <p class="text-primary-500 text-sm font-medium uppercase tracking-wider mb-2">About</p>
-          <h2 id="about-heading" class="font-display text-3xl md:text-4xl font-bold text-white mb-3">
-            Mobile software engineer focused on products that ship
-          </h2>
-          <p class="text-lg font-medium text-gray-300 mb-5">
-            Android · Kotlin · Flutter · Kotlin Multiplatform · Fintech · Payments · AI
-          </p>
-          <p class="text-sm sm:text-base text-gray-400 mb-4 leading-relaxed">
-            I’m a Mobile Software Engineer with 5+ years building, integrating, and deploying
-            production apps across Android and iOS. My strength is turning product and business
-            problems into reliable, scalable, user-focused applications—across UI, APIs, testing,
-            CI/CD, and Play Store / App Store releases.
-          </p>
-          <p class="text-sm sm:text-base text-gray-400 mb-4 leading-relaxed">
-            Experience spans fintech, payments, POS, and compliance-driven software (including
-            M-Pesa, SasaPay, and KRA eTIMS), plus offline-first apps, certificate pinning, and
-            AI-powered features. Shipped work includes MwananchiGo, Verido, Afre360, OutOut, and
-            Kile Kitabu. I also contribute across backend and web so I can own more of the product
-            stack—not only the mobile client.
-          </p>
-          <p class="text-sm sm:text-base text-gray-400 mb-8 leading-relaxed">
-            Based in Nairobi. Interested in mobile, fintech, payments, AI, and digital
-            transformation end to end—from problem framing to production and iteration.
-          </p>
-
-          <h3 class="text-lg font-semibold text-white mb-4">Tech stack</h3>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div
-              v-for="(skill, index) in displayedSkills"
-              :key="skill.name"
-              class="skill-card group flex flex-col items-center justify-center rounded-xl border border-gray-700/60 bg-gray-900/70 p-4 text-center cursor-default"
-              :class="tiltClasses[index % tiltClasses.length]"
-            >
-              <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-gray-950/70 p-2 transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-1">
-                <img
-                  v-if="skill.icon"
-                  :src="skill.icon"
-                  :alt="`${skill.name} logo`"
-                  :class="skill.iconClass || 'h-8 w-8 object-contain transition-transform duration-300 group-hover:scale-110'"
-                  loading="lazy"
-                />
-                <span
-                  v-else
-                  class="flex h-8 w-8 items-center justify-center rounded-md bg-primary-500/20 text-xs font-bold text-primary-400"
-                  aria-hidden="true"
-                >
-                  {{ skill.initials }}
-                </span>
-              </div>
-              <span class="text-sm font-medium text-white group-hover:text-primary-400 transition-colors">
-                {{ skill.name }}
-              </span>
-              <span class="mt-1 text-[10px] font-medium uppercase tracking-wider text-gray-500">
-                {{ skill.category }}
-              </span>
+  <section class="relative bg-gray-950 w-full py-20 sm:py-24 overflow-hidden" aria-labelledby="about-heading">
+    <div class="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-primary-500/10 blur-3xl" aria-hidden="true" />
+    <div class="relative text-white px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Photo -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <figure class="relative">
+            <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary-500/25 via-primary-500/5 to-transparent blur-2xl" aria-hidden="true" />
+            <div class="relative overflow-hidden rounded-3xl border border-gray-800 bg-gray-900 shadow-2xl">
+              <img
+                src="/images/about-geoffrey-fluttercon.jpg"
+                alt="Geoffrey Erastus at a developer conference"
+                width="1280"
+                height="853"
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] object-cover object-[50%_45%] transition-transform duration-700 hover:scale-[1.03]"
+              />
             </div>
+          </figure>
+
+          <!-- Quick facts -->
+          <dl class="mt-6 grid grid-cols-3 gap-3">
+            <div v-for="fact in facts" :key="fact.label" class="rounded-2xl border border-gray-800 bg-gray-900/60 px-3 py-4 text-center">
+              <dt class="sr-only">{{ fact.label }}</dt>
+              <dd class="font-display text-2xl font-bold text-white">{{ fact.value }}</dd>
+              <dd class="mt-1 text-[11px] font-medium uppercase tracking-wider text-gray-500">{{ fact.label }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Copy -->
+        <div class="lg:col-span-7 text-left">
+          <p class="eyebrow">About me</p>
+          <h2 id="about-heading" class="font-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5 text-balance">
+            Full-stack engineer building products that <span class="text-primary-500">actually ship</span>.
+          </h2>
+
+          <ul class="flex flex-wrap gap-2 mb-8" aria-label="Focus areas">
+            <li
+              v-for="tag in focusAreas"
+              :key="tag"
+              class="rounded-full border border-gray-700/80 bg-gray-900/60 px-3 py-1 text-xs font-medium text-gray-300"
+            >
+              {{ tag }}
+            </li>
+          </ul>
+
+          <div class="space-y-4 text-base text-gray-400 leading-relaxed max-w-2xl">
+            <p>
+              I’m a Full-Stack Software Engineer with <strong class="text-gray-200 font-semibold">5+ years</strong>
+              designing, building and shipping production software end to end—Android and iOS apps, web platforms
+              and admin dashboards, REST APIs and the backend services behind them. I turn product and business
+              problems into reliable, scalable, user-focused systems, from Figma and architecture through testing,
+              CI/CD and release.
+            </p>
+            <p>
+              My work spans <strong class="text-gray-200 font-semibold">fintech, payments, POS and compliance</strong>
+              (M-Pesa, SasaPay, KRA eTIMS), offline-first apps, certificate pinning and AI-powered features. Shipped
+              products include MwananchiGo, Verido, Afre360, OutOut and Kile Kitabu, alongside web work like the
+              WapiPay admin panel and Stanbest’s KRA and sales platform. Because I work across mobile, web and backend,
+              I can own a feature from database to UI.
+            </p>
+            <p>
+              You’ll usually find me at community events like FlutterCon and GDG meetups—learning, sharing, and
+              meeting people building the next wave of African tech.
+            </p>
           </div>
 
-          <button
-            v-if="skills.length > initialCount"
-            type="button"
-            @click="toggleSkills"
-            class="mt-6 px-4 py-2.5 bg-primary-500 text-white rounded-xl hover:bg-primary-600 transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
-          >
-            {{ showAllSkills ? "Show less" : "Load more skills" }}
-          </button>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <EmailMenu subject="Let's work together">Work with me</EmailMenu>
+            <a href="#latestWork" class="btn-ghost" @click.prevent="scrollTo('latestWork')">See my work</a>
+          </div>
+
+          <!-- Tech stack -->
+          <div class="mt-14">
+            <div class="flex items-end justify-between gap-4 mb-5">
+              <h3 class="font-display text-xl font-semibold text-white">Tech stack</h3>
+              <span class="text-xs text-gray-500">{{ skills.length }} tools &amp; skills</span>
+            </div>
+            <ul class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <li
+                v-for="skill in displayedSkills"
+                :key="skill.name"
+                class="skill-card group flex items-center gap-3 rounded-xl border border-gray-800 bg-gray-900/60 p-3"
+              >
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-950 ring-1 ring-gray-800">
+                  <img
+                    v-if="skill.icon"
+                    :src="skill.icon"
+                    alt=""
+                    :class="skill.iconClass || 'h-6 w-6 object-contain'"
+                    loading="lazy"
+                  />
+                  <span v-else class="text-[11px] font-bold text-primary-400" aria-hidden="true">{{ skill.initials }}</span>
+                </span>
+                <span class="min-w-0">
+                  <span class="block truncate text-sm font-medium text-white group-hover:text-primary-300 transition-colors">{{ skill.name }}</span>
+                  <span class="block text-[10px] font-medium uppercase tracking-wider text-gray-500">{{ skill.category }}</span>
+                </span>
+              </li>
+            </ul>
+
+            <button
+              v-if="skills.length > initialCount"
+              type="button"
+              @click="toggleSkills"
+              :aria-expanded="showAllSkills"
+              class="btn-ghost mt-5"
+            >
+              {{ showAllSkills ? "Show less" : `Show all ${skills.length} skills` }}
+              <svg class="h-4 w-4 transition-transform" :class="{ 'rotate-180': showAllSkills }" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -87,6 +121,7 @@
 
 <script setup>
 import { ref, computed } from "vue";
+import EmailMenu from "../EmailMenu.vue";
 
 const icon = (slug, color = "FFFFFF") =>
   `https://cdn.simpleicons.org/${slug}/${color.replace("#", "")}`;
@@ -118,7 +153,18 @@ const skills = ref([
   { name: "Cross-platform", category: "Mobile", icon: icon("android", "3DDC84") },
 ]);
 
-const tiltClasses = ["", "sm:-rotate-1", "sm:rotate-1", "sm:-rotate-2", "sm:rotate-2"];
+const facts = [
+  { value: "5+", label: "Years" },
+  { value: "40+", label: "Projects" },
+  { value: "2", label: "App stores" },
+];
+
+const focusAreas = ["Mobile", "Web", "Backend & APIs", "Flutter", "Kotlin", "React / Next.js", "Node.js", "Fintech", "AI"];
+
+const scrollTo = (id) => {
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 88, behavior: "smooth" });
+};
 
 const initialCount = 9;
 const showAllSkills = ref(false);
@@ -134,16 +180,11 @@ const toggleSkills = () => {
 
 <style scoped>
 .skill-card {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.3s ease,
-    border-color 0.3s ease,
-    background-color 0.3s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
-
 .skill-card:hover {
-  transform: translateY(-8px) scale(1.04) rotate(0deg) !important;
-  border-color: rgb(249 115 22 / 0.45);
+  transform: translateY(-3px);
+  border-color: rgb(249 115 22 / 0.4);
   background-color: rgb(17 24 39 / 0.95);
-  box-shadow: 0 12px 28px -8px rgb(249 115 22 / 0.25);
 }
 </style>

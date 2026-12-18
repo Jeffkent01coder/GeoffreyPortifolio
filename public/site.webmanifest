@@ -1,11 +1,11 @@
 {
   "name": "Geoffrey Erastus — Portfolio",
   "short_name": "Geoffrey Erastus",
-  "description": "Full-Stack Software Engineer & Designer — Portfolio",
+  "description": "Geoffrey Erastus — Full-Stack Software Engineer portfolio",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#111827",
-  "theme_color": "#111827",
+  "background_color": "#030712",
+  "theme_color": "#030712",
   "icons": [
     {
       "src": "/favicon.ico",

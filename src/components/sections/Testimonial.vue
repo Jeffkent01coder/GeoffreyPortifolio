@@ -3,7 +3,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-start md:space-x-16">
         <div class="w-full md:w-1/3 mb-12 md:mb-0">
-          <h2 id="testimonials-heading" class="text-3xl font-bold text-white mb-6 text-left">Professional Recommendations</h2>
+          <h2 id="testimonials-heading" class="font-display text-3xl md:text-4xl font-bold text-white mb-6 text-left">Professional Recommendations</h2>
           <p class="text-gray-400 mb-8 text-left">Throughout my career, I've had the opportunity to work alongside outstanding professionals from diverse industries. Their feedback highlights my dedication to quality, innovation, and client success.</p>
           <div class="text-left">
             <a
@@ -67,7 +67,7 @@ import { ref } from 'vue'
 const testimonials = ref([
   {
     name: 'Victor Ngure',
-    title: 'Software engineer at Huwawei',
+    title: 'Software engineer at Huawei',
     avatar: '/images/vic.jpeg',
     comment: "Jeff is a mobile app developer with a sharp focus on UI design and seamless integrations in Kotlin and Flutter. His attention to detail ensures that every app he builds is fast, accurate, and highly intuitive, creating a smooth user experience. He specializes in developing and integrating mobile applications that align with customer needs, ensuring both functionality and aesthetic excellence. Whether working on Android (Kotlin) or cross-platform (Flutter), he delivers high-performance solutions with a refined user interface."
   },

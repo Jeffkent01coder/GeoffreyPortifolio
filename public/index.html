@@ -5,8 +5,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Canonical URL (update BASE_URL_SEO when deploying to production) -->
-    <link rel="canonical" href="https://geoffrey-portifolio.vercel.app/">
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://jefferastus.co.ke/">
 
     <!-- Favicon -->
     <link rel="icon" href="<%= BASE_URL %>favicon.ico">
@@ -16,38 +16,48 @@
     <link rel="manifest" href="<%= BASE_URL %>site.webmanifest">
 
     <!-- Primary Meta Tags -->
-    <title>Geoffrey Erastus — Mobile & Cross-Platform Software Engineer | Portfolio</title>
-    <meta name="title" content="Geoffrey Erastus — Mobile & Cross-Platform Software Engineer | Portfolio">
-    <meta name="description" content="Mobile Software Engineer with 5+ years experience in Kotlin, Flutter, Kotlin Multiplatform, fintech, payments, and AI. Apps include MwananchiGo, Verido, Afre360, and OutOut. Based in Nairobi, Kenya.">
-    <meta name="keywords" content="Geoffrey Erastus, portfolio, software engineer, mobile developer, Kotlin, Flutter, Kotlin Multiplatform, Jetpack Compose, fintech, M-Pesa, Android, iOS, Nairobi, Kenya">
+    <title>Geoffrey Erastus — Full-Stack Software Engineer (Mobile, Web &amp; Backend) | Nairobi</title>
+    <meta name="title" content="Geoffrey Erastus — Full-Stack Software Engineer (Mobile, Web &amp; Backend) | Nairobi">
+    <meta name="description" content="Geoffrey Erastus is a Full-Stack Software Engineer in Nairobi, Kenya with 5+ years building mobile apps, web platforms and APIs with Flutter, Kotlin, React, Next.js, Node.js and Spring Boot. Fintech, payments, POS and AI.">
+    <meta name="keywords" content="Geoffrey Erastus, Jeff Erastus, full-stack software engineer, software engineer Nairobi, software developer Kenya, mobile app developer Kenya, web developer Nairobi, Flutter developer, Kotlin developer, React developer, Next.js, Node.js, Spring Boot, fintech developer, M-Pesa integration, KRA eTIMS, POS developer, AI automation">
     <meta name="author" content="Geoffrey Erastus">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="googlebot" content="index, follow">
-    <meta name="language" content="English">
-    <meta name="revisit-after" content="7 days">
-    <meta name="rating" content="general">
+    <meta name="geo.region" content="KE-30">
+    <meta name="geo.placename" content="Nairobi">
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://geoffrey-portifolio.vercel.app/">
-    <meta property="og:title" content="Geoffrey Erastus — Mobile & Cross-Platform Software Engineer">
-    <meta property="og:description" content="5+ years building Android & iOS apps with Kotlin, Flutter, and KMP. Fintech, payments, POS, and AI. Nairobi-based.">
-    <meta property="og:image" content="https://geoffrey-portifolio.vercel.app/images/jeffrey.jpeg">
-    <meta property="og:image:secure_url" content="https://geoffrey-portifolio.vercel.app/images/jeffrey.jpeg">
-    <meta property="og:image:alt" content="Geoffrey Erastus — Software Engineer & Designer">
+    <!-- Search engine verification: paste the codes from Google Search Console / Bing Webmaster Tools here
+    <meta name="google-site-verification" content="PASTE_GOOGLE_CODE">
+    <meta name="msvalidate.01" content="PASTE_BING_CODE">
+    -->
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://jefferastus.co.ke/">
+    <meta property="og:title" content="Geoffrey Erastus — Full-Stack Software Engineer">
+    <meta property="og:description" content="5+ years building mobile apps, web platforms and APIs — Flutter, Kotlin, React, Node.js, Spring Boot. Fintech, payments, POS and AI. Based in Nairobi.">
+    <meta property="og:image" content="https://jefferastus.co.ke/images/hero-geoffrey-gdg.jpg">
+    <meta property="og:image:secure_url" content="https://jefferastus.co.ke/images/hero-geoffrey-gdg.jpg">
+    <meta property="og:image:width" content="2000">
+    <meta property="og:image:height" content="1335">
+    <meta property="og:image:alt" content="Geoffrey Erastus at a Google for Developers event in Kenya">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:site_name" content="Geoffrey Erastus Portfolio">
+    <meta property="og:site_name" content="Geoffrey Erastus">
     <meta property="og:locale" content="en_US">
+    <meta property="profile:first_name" content="Geoffrey">
+    <meta property="profile:last_name" content="Erastus">
 
-    <!-- Twitter Card -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://geoffrey-portifolio.vercel.app/">
-    <meta name="twitter:title" content="Geoffrey Erastus — Mobile & Cross-Platform Software Engineer">
-    <meta name="twitter:description" content="5+ years Kotlin, Flutter, KMP. Fintech, payments, POS, AI. Open for projects.">
-    <meta name="twitter:image" content="https://geoffrey-portifolio.vercel.app/images/jeffrey.jpeg">
-    <meta name="twitter:image:alt" content="Geoffrey Erastus Portfolio">
-    <meta name="twitter:label1" content="Role">
-    <meta name="twitter:data1" content="Mobile & Cross-Platform Software Engineer">
+    <meta name="twitter:site" content="@CodexKent">
+    <meta name="twitter:creator" content="@CodexKent">
+    <meta name="twitter:url" content="https://jefferastus.co.ke/">
+    <meta name="twitter:title" content="Geoffrey Erastus — Full-Stack Software Engineer">
+    <meta name="twitter:description" content="5+ years building mobile apps, web platforms and APIs — Flutter, Kotlin, React, Node.js, Spring Boot. Fintech, payments, POS and AI. Based in Nairobi.">
+    <meta name="twitter:image" content="https://jefferastus.co.ke/images/hero-geoffrey-gdg.jpg">
+    <meta name="twitter:image:alt" content="Geoffrey Erastus at a Google for Developers event in Kenya">
+
+    <!-- Preload hero image for faster first paint (LCP) -->
+    <link rel="preload" as="image" href="/images/hero-geoffrey-gdg.jpg" fetchpriority="high">
 
     <!-- Theme -->
     <meta name="theme-color" content="#030712">
@@ -61,13 +71,15 @@
       "@graph": [
         {
           "@type": "Person",
-          "@id": "https://geoffrey-portifolio.vercel.app/#person",
+          "@id": "https://jefferastus.co.ke/#person",
           "name": "Geoffrey Erastus",
-          "url": "https://geoffrey-portifolio.vercel.app/",
-          "image": "https://geoffrey-portifolio.vercel.app/images/jeffrey.jpeg",
-          "jobTitle": "Mobile Software Engineer",
-          "description": "Mobile Software Engineer with 5+ years experience building Android and iOS apps with Kotlin, Flutter, and Kotlin Multiplatform. Fintech, payments, POS, and AI.",
-          "knowsAbout": ["Mobile Development", "Kotlin", "Flutter", "Kotlin Multiplatform", "Jetpack Compose", "Fintech", "Payments", "AI", "Firebase", "Android", "iOS", "Node.js"],
+          "url": "https://jefferastus.co.ke/",
+          "image": "https://jefferastus.co.ke/images/hero-geoffrey-gdg.jpg",
+          "jobTitle": "Full-Stack Software Engineer",
+          "alternateName": ["Jeff Erastus", "Geoffrey Erastus Wambaya"],
+          "email": "mailto:hello@jefferastus.co.ke",
+          "description": "Full-Stack Software Engineer with 5+ years building mobile apps, web platforms and APIs with Flutter, Kotlin, React, Next.js, Node.js and Spring Boot. Fintech, payments, POS and AI.",
+          "knowsAbout": ["Full-Stack Development", "Mobile Development", "Web Development", "Backend Development", "REST APIs", "Kotlin", "Flutter", "Kotlin Multiplatform", "Jetpack Compose", "React", "Next.js", "Node.js", "Spring Boot", "Python", "PostgreSQL", "Docker", "Firebase", "Fintech", "Payments", "M-Pesa", "AI Automation"],
           "sameAs": [
             "https://github.com/Jeffkent01coder",
             "https://www.linkedin.com/in/geoffrey-erastus-3a185a214/",
@@ -89,23 +101,23 @@
         },
         {
           "@type": "WebSite",
-          "@id": "https://geoffrey-portifolio.vercel.app/#website",
-          "url": "https://geoffrey-portifolio.vercel.app/",
+          "@id": "https://jefferastus.co.ke/#website",
+          "url": "https://jefferastus.co.ke/",
           "name": "Geoffrey Erastus Portfolio",
-          "description": "Professional portfolio of Geoffrey Erastus — Mobile & Cross-Platform Software Engineer. Fintech, payments, and AI.",
-          "publisher": { "@id": "https://geoffrey-portifolio.vercel.app/#person" },
+          "description": "Portfolio of Geoffrey Erastus — Full-Stack Software Engineer building mobile, web and backend products. Fintech, payments and AI.",
+          "publisher": { "@id": "https://jefferastus.co.ke/#person" },
           "inLanguage": "en-US",
           "potentialAction": {
             "@type": "ReadAction",
-            "target": "https://geoffrey-portifolio.vercel.app/"
+            "target": "https://jefferastus.co.ke/"
           }
         },
         {
           "@type": "ProfilePage",
-          "@id": "https://geoffrey-portifolio.vercel.app/#profilepage",
-          "url": "https://geoffrey-portifolio.vercel.app/",
-          "mainEntity": { "@id": "https://geoffrey-portifolio.vercel.app/#person" },
-          "description": "Portfolio of Geoffrey Erastus — Mobile Software Engineer specializing in Kotlin, Flutter, Kotlin Multiplatform, fintech, and AI."
+          "@id": "https://jefferastus.co.ke/#profilepage",
+          "url": "https://jefferastus.co.ke/",
+          "mainEntity": { "@id": "https://jefferastus.co.ke/#person" },
+          "description": "Portfolio of Geoffrey Erastus — Full-Stack Software Engineer specializing in Flutter, Kotlin, React, Node.js, fintech and AI."
         }
       ]
     }
@@ -118,7 +130,9 @@
   </head>
   <body>
     <noscript>
-      <strong>This portfolio needs JavaScript to run. Please enable it to continue.</strong>
+      <h1>Geoffrey Erastus — Full-Stack Software Engineer</h1>
+      <p>Full-Stack Software Engineer in Nairobi, Kenya with 5+ years building mobile apps, web platforms and APIs (Flutter, Kotlin, React, Next.js, Node.js, Spring Boot). Fintech, payments, POS and AI. Contact: hello@jefferastus.co.ke</p>
+      <p><strong>Enable JavaScript to view the full portfolio.</strong></p>
     </noscript>
     <div id="app"></div>
   </body>

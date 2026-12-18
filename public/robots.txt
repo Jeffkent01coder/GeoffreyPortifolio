@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap (helps search engines discover all pages)
-Sitemap: https://geoffrey-portifolio.vercel.app/sitemap.xml
+Sitemap: https://jefferastus.co.ke/sitemap.xml

@@ -9,8 +9,9 @@
     <!-- Footer -->
     <footer class="bg-gray-950 text-white py-8 px-4">
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center">
-        <div class="text-sm text-gray-400 mb-4 sm:mb-0">
-          © {{ currentYear }} Geoffrey Erastus · Mobile & Cross-Platform Software Engineer
+        <div class="text-sm text-gray-400 mb-4 sm:mb-0 text-center sm:text-left">
+          <p>© {{ currentYear }} Geoffrey Erastus · Full-Stack Software Engineer</p>
+          <EmailMenu up :icon="false" class="mt-1" button-class="inline-flex items-center gap-1 text-gray-300 hover:text-primary-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded">hello@jefferastus.co.ke</EmailMenu>
         </div>
         <div class="flex gap-6" role="list">
           <a
@@ -34,9 +35,11 @@
 
 <script>
 import { defineComponent, computed } from 'vue';
+import EmailMenu from './EmailMenu.vue';
 
 export default defineComponent({
   name: 'Footer',
+  components: { EmailMenu },
   setup() {
     const currentYear = computed(() => new Date().getFullYear());
 

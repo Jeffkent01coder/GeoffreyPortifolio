@@ -1,43 +1,33 @@
 <template>
   <section
-    class="relative min-h-[calc(100svh-4rem)] overflow-hidden bg-gray-950"
+    class="relative isolate overflow-hidden bg-gray-950 min-h-[calc(100svh-4rem)] lg:min-h-0 lg:h-[min(calc(100svh-4rem),760px)]"
     aria-label="Hero"
   >
-    <div class="absolute inset-0 z-0">
+    <!-- Background photo: subject sits on the right -->
+    <div class="absolute inset-0 -z-10">
       <img
-        src="/images/bg_main.jpg"
-        alt=""
-        class="object-cover w-full h-full"
-        aria-hidden="true"
+        src="/images/hero-geoffrey-gdg.jpg"
+        alt="Geoffrey Erastus at a Google for Developers event in Kenya"
+        width="2000"
+        height="1335"
+        fetchpriority="high"
+        decoding="async"
+        class="h-full w-full max-w-none object-cover object-[66%_25%] sm:object-[70%_30%] lg:w-[115%] lg:object-[50%_32%] brightness-[0.82] saturate-[1.05]"
       />
-      <div
-        class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(249,115,22,0.16),_transparent_45%),radial-gradient(ellipse_at_bottom_right,_rgba(3,7,18,0.85),_transparent_55%)]"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/90 to-gray-950/40 lg:to-transparent" />
-      <div class="absolute inset-0 bg-gradient-to-b from-gray-950/40 via-transparent to-gray-950" />
+      <!-- tone down the white backdrop -->
+      <div class="absolute inset-0 bg-gray-950/25 lg:bg-gray-950/35" />
+      <!-- readable copy area on the left (desktop) -->
+      <div class="absolute inset-0 hidden lg:block bg-gradient-to-r from-gray-950 via-gray-950/85 via-45% to-transparent to-75%" />
+      <!-- mobile: dark bottom where the copy sits -->
+      <div class="absolute inset-0 lg:hidden bg-gradient-to-t from-gray-950 via-gray-950/90 via-35% to-transparent to-60%" />
+      <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-gray-950 to-transparent" />
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(249,115,22,0.18),_transparent_45%)]" />
     </div>
 
-    <!-- Portrait: desktop only, edge-anchored -->
     <div
-      class="pointer-events-none absolute inset-y-0 right-0 z-[5] hidden lg:block w-[46%] xl:w-[44%]"
-      aria-hidden="true"
+      class="relative z-10 flex h-full min-h-[inherit] items-end lg:items-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-24 pb-12 lg:py-12"
     >
-      <div class="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-gray-950/80" />
-      <img
-        src="/images/ge.png"
-        alt=""
-        class="absolute bottom-0 right-0 h-[88%] xl:h-[92%] w-auto max-w-none object-contain object-bottom drop-shadow-2xl select-none"
-      />
-    </div>
-
-    <!-- Top-aligned copy: avoids large empty gap above text on mobile + laptop -->
-    <div
-      class="relative z-10 flex items-start min-h-[calc(100svh-4rem)] px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-8 sm:pt-10 lg:pt-14 pb-10"
-    >
-      <div class="text-white w-full max-w-xl lg:max-w-none lg:w-[54%] xl:w-[52%] text-left animate-fade-in">
-        <p class="text-sm sm:text-base font-medium text-primary-400 tracking-wide mb-2 sm:mb-3">
-          Welcome
-        </p>
+      <div class="text-white w-full max-w-xl lg:max-w-xl xl:max-w-2xl text-left animate-fade-in">
         <h1 class="font-display text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight text-white mb-2">
           Hi, I'm <span class="text-primary-500">Geoffrey Erastus</span>
         </h1>
@@ -45,10 +35,10 @@
           <span ref="typewriter"></span>
         </div>
         <p class="text-sm sm:text-base text-gray-300/95 max-w-lg mb-6 sm:mb-7 leading-relaxed">
-          Software Engineer with 5+ years building mobile and web products—specializing in
-          Flutter, Kotlin, and API integrations. Proven work on Android POS systems, fintech,
-          and scalable apps that raise compliance, accessibility, and UX. Focused on
-          user-centered solutions and AI automation.
+          Full-Stack Software Engineer with 5+ years building end-to-end products—mobile apps,
+          web platforms, APIs and the infrastructure behind them. I work across Flutter, Kotlin,
+          React/Next.js, Node.js and Spring Boot, with a track record in fintech, payments, POS
+          and AI-powered automation.
         </p>
         <div class="flex flex-wrap items-center gap-3">
           <button
@@ -121,11 +111,11 @@ export default {
     onMounted(() => {
       new Typewriter(typewriter.value, {
         strings: [
-          "Mobile & Cross-Platform Engineer",
-          "Flutter · Kotlin · KMP",
+          "Full-Stack Software Engineer",
+          "Mobile · Web · Backend",
+          "Flutter · Kotlin · React · Node.js",
           "Fintech & Payments Builder",
-          "Prompt Engineer",
-          "AI Automation Enthusiast",
+          "AI Automation Engineer",
         ],
         autoStart: true,
         loop: true,

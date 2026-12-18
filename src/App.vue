@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-gray-950 text-white font-sans">
     <Navbar />
-    <main class="pt-16" role="main">
+    <main role="main">
       <router-view />
     </main>
     <FloatingActions />
